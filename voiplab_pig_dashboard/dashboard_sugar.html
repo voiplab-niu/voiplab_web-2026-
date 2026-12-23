@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧母豬分娩警示系統 - 專業戰情室</title>
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --panel-bg: #1e293b;
+            --panel-bg-2: #162033;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --success-green: #10b981;
+            --alert-red: #ef4444;
+            --warning-orange: #f59e0b;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 頂部導航列 */
+        .topbar {
+            background-color: #020617;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .topbar-brand h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .topbar-brand span {
+            color: var(--text-muted);
+            font-size: 13px;
+            border-left: 1px solid var(--border-color);
+            padding-left: 14px;
+        }
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .score-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #e2e8f0;
+            background: rgba(59, 130, 246, 0.14);
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+        .score-pill strong {
+            color: #60a5fa;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--success-green);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        @keyframes blink-alert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* 主要佈局：不設內部捲軸，僅由瀏覽器最右側捲動 */
+        .layout-main {
+            display: flex;
+            flex: 1;
+            padding: 16px 20px 24px;
+            gap: 18px;
+            align-items: flex-start;
+        }
+
+        /* 左側邊欄：設備清單 */
+        .sidebar {
+            width: 245px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            position: sticky;
+            top: 66px;
+        }
+        .sidebar-header {
+            padding: 13px 15px 11px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .sidebar-title {
+            font-size: 13px;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+        .sidebar-subtitle {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+        .cam-list {
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .row-divider {
+            font-size: 11px;
+            color: var(--text-muted);
+            padding: 5px 8px 2px;
+            letter-spacing: 0.5px;
+            border-top: 1px solid rgba(51, 65, 85, 0.6);
+            margin-top: 3px;
+        }
+        .row-divider:first-child {
+            border-top: none;
+            margin-top: 0;
+            padding-top: 2px;
+        }
+        .cam-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            padding: 9px 12px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .cam-btn:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+        .cam-btn.active {
+            background-color: rgba(59, 130, 246, 0.16);
+            border: 1px solid var(--accent-blue);
+            color: #93c5fd;
+            font-weight: bold;
+        }
+        .cam-btn-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cam-pen-label {
+            font-family: monospace;
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .cam-ch-tag {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.7);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        .cam-btn.active .cam-ch-tag {
+            color: #bfdbfe;
+            background: rgba(59, 130, 246, 0.25);
+        }
+        .cam-btn .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .cam-btn .status-dot.vacant {
+            background-color: #64748b;
+        }
+
+        /* 側邊欄底部摘要：僅保留使用中欄位與本批累計總產仔 */
+        .sidebar-footer {
+            padding: 12px 14px;
+            border-top: 1px solid var(--border-color);
+            font-size: 12px;
+            color: var(--text-muted);
+            background: rgba(2, 6, 23, 0.35);
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .sidebar-footer strong {
+            color: var(--text-main);
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        /* 右側主監控區（無內部捲軸） */
+        .monitoring-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 1260px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 影像串流區塊 */
+        .video-wrapper {
+            background-color: #000;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 440px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+        .live-video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+        .video-overlay-text {
+            color: #64748b;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 5;
+        }
+        .video-ui-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.82) 0%, transparent 100%);
+            z-index: 10;
+        }
+        .video-title {
+            font-family: monospace;
+            font-size: 15px;
+            color: #fff;
+            font-weight: 600;
+        }
+        .video-dir-hint {
+            font-size: 12px;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.72);
+            padding: 3px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+        }
+        .rec-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--alert-red);
+            font-size: 13px;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .rec-dot {
+            width: 9px;
+            height: 9px;
+            background-color: var(--alert-red);
+            border-radius: 50%;
+            animation: blink-alert 1s infinite;
+        }
+
+        /* 數據面板區塊 */
+        .data-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .data-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .data-card-header {
+            padding: 11px 18px;
+            background-color: rgba(0,0,0,0.22);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .data-card-header h3 {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .field-id {
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 16px;
+            font-family: monospace;
+            margin-left: 6px;
+        }
+        .badge {
+            font-size: 11px;
+            padding: 4px 9px;
+            border-radius: 4px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .badge.occupied { background-color: rgba(16, 185, 129, 0.15); color: var(--success-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge.vacant { background-color: rgba(239, 68, 68, 0.15); color: var(--alert-red); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .data-grid {
+            padding: 14px 18px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 11px 10px;
+        }
+        .data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            background: rgba(15, 23, 42, 0.45);
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .data-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+        }
+        .data-value {
+            font-family: monospace;
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        .data-value.inactive { color: #475569; }
+        .data-value.red { color: var(--alert-red); }
+        .data-value.orange { color: var(--warning-orange); }
+        .data-value.green { color: var(--success-green); }
+        .data-value.blue { color: #60a5fa; }
+
+        .status-not-started { color: var(--warning-orange); }
+        .status-farrowing { color: #60a5fa; }
+        .status-finished { color: var(--success-green); }
+        .status-prolonged { color: var(--alert-red); animation: blink-alert 1.5s infinite; }
+
+        /* 底部：分娩歷史紀錄 + 系統評分面板 */
+        .bottom-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+        .panel-box {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-box-header {
+            padding: 10px 16px;
+            background-color: rgba(0,0,0,0.22);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .panel-box-header h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .filter-tabs {
+            display: flex;
+            gap: 6px;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: rgba(59, 130, 246, 0.2);
+            border-color: var(--accent-blue);
+            color: #93c5fd;
+            font-weight: 600;
+        }
+
+        table.history-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        table.history-table th {
+            background: var(--panel-bg-2);
+            color: var(--text-muted);
+            text-align: left;
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+        table.history-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.45);
+            color: var(--text-main);
+            font-family: monospace;
+        }
+        table.history-table tr:last-child td {
+            border-bottom: none;
+        }
+        table.history-table tr:hover td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* 系統評分卡 */
+        .score-body {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .score-main-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+            padding-bottom: 10px;
+        }
+        .score-big {
+            font-size: 34px;
+            font-weight: 800;
+            font-family: monospace;
+            color: var(--success-green);
+            line-height: 1;
+        }
+        .score-big small {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .score-grade {
+            font-size: 12px;
+            padding: 4px 10px;
+            border-radius: 99px;
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--success-green);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-weight: 700;
+        }
+        .score-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .score-bar-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .score-bar-label {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+        }
+        .score-bar-label strong {
+            color: var(--text-main);
+            font-family: monospace;
+        }
+        .bar-track {
+            height: 7px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: var(--accent-blue);
+        }
+
+        @media (max-width: 1100px) {
+            .layout-main { flex-direction: column; }
+            .sidebar { width: 100%; position: static; }
+            .data-panels, .bottom-section { grid-template-columns: 1fr; }
+            .data-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部資訊列 -->
+    <div class="topbar">
+        <div class="topbar-brand">
+            <h1>智慧母豬分娩警示系統</h1>
+            <span>台糖豬場第五棟第一間 · AI 戰情室即時監控儀表板</span>
+        </div>
+        <div class="topbar-right">
+            <div class="score-pill">
+                全場系統評分 <strong id="top-sys-score">— / 100</strong>
+            </div>
+            <div class="system-status">
+                <div class="pulse"></div>
+                <span id="conn-status-text">系統連線正常</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主要操作區 -->
+    <div class="layout-main">
+
+        <!-- 左側：設備清單 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">設備清單 (8/8)</div>
+                <div class="sidebar-subtitle">台糖豬場第五棟第一間</div>
+            </div>
+            <div class="cam-list" id="sidebar">
+                <!-- JavaScript 動態生成按鈕 -->
+            </div>
+            <div class="sidebar-footer">
+                <div>使用中欄位：<strong id="summary-occupied">14 / 16</strong></div>
+                <div>本批累計總產仔：<strong id="summary-total">139 頭</strong></div>
+            </div>
+        </div>
+
+        <!-- 右側：主監控畫面 -->
+        <div class="monitoring-area">
+
+            <!-- 影像串流區 -->
+            <div class="video-wrapper">
+                <img id="live-video" class="live-video-player" alt="" />
+                <div class="video-overlay-text" id="video-status">串流載入中...</div>
+
+                <div class="video-ui-top">
+                    <div class="video-title" id="video-title">2-3/2-4 (CH01) · RTSP LIVE</div>
+                    <div class="video-dir-hint" id="video-dir-hint">畫面方向：左 2-3 ｜ 右 2-4</div>
+                    <div class="rec-indicator">
+                        <div class="rec-dot"></div> LIVE
+                    </div>
+                </div>
+            </div>
+
+            <!-- 左右欄位數據面板 -->
+            <div class="data-panels">
+
+                <!-- 畫面左側欄位 -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3>畫面左側欄位 <span class="field-id" id="left-no">[ 2-3 ]</span></h3>
+                        <span class="badge occupied" id="left-badge">使用中</span>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <span class="data-label">母豬欄位編號</span>
+                            <span class="data-value" id="left-pen">2-3</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">分娩狀態</span>
+                            <span class="data-value" id="left-farrowing">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">欄位空置時間</span>
+                            <span class="data-value inactive" id="left-empty">00:00:00</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">分娩時長</span>
+                            <span class="data-value" id="left-duration">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">總產仔數</span>
+                            <span class="data-value blue" id="left-total">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">活仔數量</span>
+                            <span class="data-value" id="left-live">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">死仔數量</span>
+                            <span class="data-value" id="left-dead">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">系統評分</span>
+                            <span class="data-value green" id="left-score">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 畫面右側欄位 -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3>畫面右側欄位 <span class="field-id" id="right-no">[ 2-4 ]</span></h3>
+                        <span class="badge occupied" id="right-badge">使用中</span>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <span class="data-label">母豬欄位編號</span>
+                            <span class="data-value" id="right-pen">2-4</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">分娩狀態</span>
+                            <span class="data-value" id="right-farrowing">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">欄位空置時間</span>
+                            <span class="data-value inactive" id="right-empty">00:00:00</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">分娩時長</span>
+                            <span class="data-value" id="right-duration">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">總產仔數</span>
+                            <span class="data-value blue" id="right-total">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">活仔數量</span>
+                            <span class="data-value" id="right-live">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">死仔數量</span>
+                            <span class="data-value" id="right-dead">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">系統評分</span>
+                            <span class="data-value green" id="right-score">-</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 底部：分娩歷史紀錄 + 系統綜合評分 -->
+            <div class="bottom-section">
+                <div class="panel-box">
+                    <div class="panel-box-header">
+                        <h3>分娩歷史紀錄（第 4 批次）</h3>
+                        <div class="filter-tabs">
+                            <button class="filter-btn active" id="btn-filter-cam" onclick="setHistoryFilter('cam')">目前鏡頭</button>
+                            <button class="filter-btn" id="btn-filter-all" onclick="setHistoryFilter('all')">全場紀錄</button>
+                        </div>
+                    </div>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>母豬欄位編號</th>
+                                <th>開始生產時間</th>
+                                <th>胎盤排出時間</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-tbody">
+                            <!-- JS 動態填入 -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="panel-box">
+                    <div class="panel-box-header">
+                        <h3>系統綜合評分</h3>
+                        <span style="font-size:11px;color:var(--text-muted);" id="score-scope">目前鏡頭平均</span>
+                    </div>
+                    <div class="score-body">
+                        <div class="score-main-row">
+                            <div class="score-big" id="panel-score-val">— <small>/ 100</small></div>
+                            <div class="score-grade" id="panel-score-grade">優良</div>
+                        </div>
+                        <div class="score-metrics">
+                            <div class="score-bar-row">
+                                <div class="score-bar-label"><span>仔豬存活率指標</span><strong id="metric-survival">—</strong></div>
+                                <div class="bar-track"><div class="bar-fill" id="bar-survival" style="width:0%;background:var(--success-green);"></div></div>
+                            </div>
+                            <div class="score-bar-row">
+                                <div class="score-bar-label"><span>AI 辨識與即時告警效能</span><strong id="metric-ai">96.2%</strong></div>
+                                <div class="bar-track"><div class="bar-fill" id="bar-ai" style="width:96.2%;background:var(--accent-cyan);"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const AI_PERF_SCORE = 96.2; // YOLO 模型驗證 mAP@0.5
+
+        /**
+         * 台糖豬場第五棟第一間 第 4 批次實測數據與鏡頭方向對照：
+         *  第 2 排 (左→右)：CH01 (左 2-3 / 右 2-4)、CH03 (左 2-5 / 右 2-6)
+         *  第 3 排 (右→左)：CH02 (左 3-4 / 右 3-3)、CH04 (左 3-6 / 右 3-5)
+         *  第 4 排 (左→右)：CH05 (左 4-3 / 右 4-4)、CH07 (左 4-5 / 右 4-6)
+         *  第 5 排 (右→左)：CH06 (左 5-4 / 右 5-3)、CH08 (左 5-6 / 右 5-5)
+         */
+        let cameraData = [
+            {
+                id: '01', rowGroup: '第 2 排（由左至右）', label: '2-3/2-4',
+                left:  { no: '2-3', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '37:56', manual: '有', total: 14, dead: 1 },
+                right: { no: '2-4', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '07:39', manual: '無', total: 9,  dead: 3 }
+            },
+            {
+                id: '03', rowGroup: '第 2 排（由左至右）', label: '2-5/2-6',
+                left:  { no: '2-5', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '12:13', manual: '無', total: 10, dead: 1 },
+                right: { no: '2-6', status: 'occupied', empty: '00:00:00', farrow: '尚未分娩',   duration: '無',    manual: '無', total: 0,  dead: 0 }
+            },
+            {
+                id: '02', rowGroup: '第 3 排（由右至左）', label: '3-3/3-4',
+                left:  { no: '3-4', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '04:17', manual: '無', total: 14, dead: 2 },
+                right: { no: '3-3', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '05:33', manual: '無', total: 14, dead: 0 }
+            },
+            {
+                id: '04', rowGroup: '第 3 排（由右至左）', label: '3-5/3-6',
+                left:  { no: '3-6', status: 'vacant',   empty: '48:00:00', farrow: '無母豬',     duration: '無',    manual: '無', total: 0,  dead: 0 },
+                right: { no: '3-5', status: 'vacant',   empty: '48:00:00', farrow: '無母豬',     duration: '無',    manual: '無', total: 0,  dead: 0 }
+            },
+            {
+                id: '05', rowGroup: '第 4 排（由左至右）', label: '4-3/4-4',
+                left:  { no: '4-3', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '04:16', manual: '無', total: 9,  dead: 0 },
+                right: { no: '4-4', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '07:31', manual: '無', total: 9,  dead: 0 }
+            },
+            {
+                id: '07', rowGroup: '第 4 排（由左至右）', label: '4-5/4-6',
+                left:  { no: '4-5', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '04:36', manual: '無', total: 8,  dead: 0 },
+                right: { no: '4-6', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '04:47', manual: '無', total: 8,  dead: 0 }
+            },
+            {
+                id: '06', rowGroup: '第 5 排（由右至左）', label: '5-3/5-4',
+                left:  { no: '5-4', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '21:32', manual: '無', total: 15, dead: 1 },
+                right: { no: '5-3', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '04:07', manual: '有', total: 10, dead: 1 }
+            },
+            {
+                id: '08', rowGroup: '第 5 排（由右至左）', label: '5-5/5-6',
+                left:  { no: '5-6', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '06:44', manual: '無', total: 9,  dead: 1 },
+                right: { no: '5-5', status: 'occupied', empty: '00:00:00', farrow: '胎盤已排出', duration: '05:47', manual: '無', total: 10, dead: 1 }
+            }
+        ];
+
+        // 分娩歷史紀錄：僅顯示母豬欄位編號、開始生產時間、胎盤排出時間（依第 4 批次分娩時長對應）
+        let farrowingHistory = [
+            { camId: '01', pen: '2-3', startTime: '2026-12-08 06:10', placentaTime: '2026-12-09 20:06' },
+            { camId: '01', pen: '2-4', startTime: '2026-12-09 08:15', placentaTime: '2026-12-09 15:54' },
+            { camId: '03', pen: '2-5', startTime: '2026-12-09 05:20', placentaTime: '2026-12-09 17:33' },
+            { camId: '02', pen: '3-3', startTime: '2026-12-09 09:10', placentaTime: '2026-12-09 14:43' },
+            { camId: '02', pen: '3-4', startTime: '2026-12-09 11:05', placentaTime: '2026-12-09 15:22' },
+            { camId: '05', pen: '4-3', startTime: '2026-12-09 07:40', placentaTime: '2026-12-09 11:56' },
+            { camId: '05', pen: '4-4', startTime: '2026-12-09 06:50', placentaTime: '2026-12-09 14:21' },
+            { camId: '07', pen: '4-5', startTime: '2026-12-09 08:00', placentaTime: '2026-12-09 12:36' },
+            { camId: '07', pen: '4-6', startTime: '2026-12-09 09:12', placentaTime: '2026-12-09 13:59' },
+            { camId: '06', pen: '5-3', startTime: '2026-12-09 10:15', placentaTime: '2026-12-09 14:22' },
+            { camId: '06', pen: '5-4', startTime: '2026-12-08 18:20', placentaTime: '2026-12-09 15:52' },
+            { camId: '08', pen: '5-5', startTime: '2026-12-09 07:30', placentaTime: '2026-12-09 13:17' },
+            { camId: '08', pen: '5-6', startTime: '2026-12-09 08:25', placentaTime: '2026-12-09 15:09' }
+        ];
+
+        const sidebar = document.getElementById('sidebar');
+        const videoEl = document.getElementById('live-video');
+        const videoStatus = document.getElementById('video-status');
+        let currentIndex = 0;
+        let currentCh = null;
+        let retryTimer = null;
+        let historyFilter = 'cam';
+
+        // 依仔豬存活率 (60%) 與 AI 辨識效能 (40%) 計算單欄系統評分
+        function calcPenScore(p) {
+            if (p.status !== 'occupied' || p.farrow === '尚未分娩') return null;
+            const total = Number(p.total) || 0;
+            const dead = Number(p.dead) || 0;
+            if (total <= 0) return null;
+            const survPct = ((total - dead) / total) * 100;
+            return Math.round(survPct * 0.6 + AI_PERF_SCORE * 0.4);
+        }
+
+        function getBasePrefix() {
+            const p = window.location.pathname;
+            if (p.endsWith('/')) return p;
+            if (p.endsWith('.html')) return p.slice(0, p.lastIndexOf('/') + 1);
+            return p + '/';
+        }
+
+        function renderSidebar() {
+            sidebar.innerHTML = '';
+            let lastGroup = '';
+            cameraData.forEach((cam, index) => {
+                if (cam.rowGroup !== lastGroup) {
+                    const div = document.createElement('div');
+                    div.className = 'row-divider';
+                    div.textContent = cam.rowGroup;
+                    sidebar.appendChild(div);
+                    lastGroup = cam.rowGroup;
+                }
+                const allVacant = (cam.left.status === 'vacant' && cam.right.status === 'vacant');
+                const btn = document.createElement('button');
+                btn.className = `cam-btn ${index === currentIndex ? 'active' : ''}`;
+                btn.innerHTML = `
+                    <span class="cam-btn-left">
+                        <span class="cam-pen-label">${cam.label}</span>
+                        <span class="cam-ch-tag">CH${cam.id}</span>
+                    </span>
+                    <div class="status-dot ${allVacant ? 'vacant' : ''}"></div>
+                `;
+                btn.onclick = () => selectCamera(index);
+                sidebar.appendChild(btn);
+            });
+            updateGlobalSummary();
+        }
+
+        function updateGlobalSummary() {
+            let occupied = 0, totalPiglets = 0, totalDead = 0;
+            cameraData.forEach(cam => {
+                [cam.left, cam.right].forEach(p => {
+                    if (p.status === 'occupied') {
+                        occupied++;
+                        totalPiglets += Number(p.total) || 0;
+                        totalDead += Number(p.dead) || 0;
+                    }
+                });
+            });
+            const globalSurv = totalPiglets > 0 ? ((totalPiglets - totalDead) / totalPiglets) * 100 : 100;
+            const globalScore = (globalSurv * 0.6 + AI_PERF_SCORE * 0.4).toFixed(1);
+
+            document.getElementById('summary-occupied').textContent = `${occupied} / 16`;
+            document.getElementById('summary-total').textContent = `${totalPiglets} 頭`;
+            document.getElementById('top-sys-score').textContent = `${globalScore} / 100`;
+        }
+
+        function selectCamera(index) {
+            currentIndex = index;
+            const data = cameraData[index];
+            document.querySelectorAll('.cam-btn').forEach((b, i) => {
+                b.classList.toggle('active', i === index);
+            });
+            document.getElementById('video-title').textContent = `${data.label} (CH${data.id}) · RTSP LIVE`;
+            document.getElementById('video-dir-hint').textContent = `畫面方向：左 ${data.left.no} ｜ 右 ${data.right.no}`;
+            playStream(data.id);
+            updatePanel('left', data.left);
+            updatePanel('right', data.right);
+            renderHistory();
+            renderScoreCard(data);
+        }
+
+        function updatePanel(side, data) {
+            document.getElementById(`${side}-no`).textContent = `[ ${data.no} ]`;
+            const badge = document.getElementById(`${side}-badge`);
+            const penEl = document.getElementById(`${side}-pen`);
+            const emptyEl = document.getElementById(`${side}-empty`);
+            const farrowEl = document.getElementById(`${side}-farrowing`);
+            const durEl = document.getElementById(`${side}-duration`);
+            const totalEl = document.getElementById(`${side}-total`);
+            const liveEl = document.getElementById(`${side}-live`);
+            const deadEl = document.getElementById(`${side}-dead`);
+            const scoreEl = document.getElementById(`${side}-score`);
+
+            if (data.status === 'occupied') {
+                const total = Number(data.total) || 0;
+                const dead = Number(data.dead) || 0;
+                const live = Math.max(0, total - dead);
+                const isNotStarted = data.farrow === '尚未分娩';
+                const score = calcPenScore(data);
+
+                badge.className = 'badge occupied';
+                badge.textContent = '使用中';
+                penEl.className = 'data-value';
+                penEl.textContent = data.no;
+                emptyEl.className = 'data-value inactive';
+                emptyEl.textContent = data.empty || '00:00:00';
+
+                if (isNotStarted) {
+                    farrowEl.textContent = '尚未分娩';
+                    farrowEl.className = 'data-value status-not-started';
+                    durEl.textContent = '—';
+                    durEl.className = 'data-value inactive';
+                    totalEl.textContent = '—';
+                    totalEl.className = 'data-value inactive';
+                    liveEl.textContent = '—';
+                    liveEl.className = 'data-value inactive';
+                    deadEl.textContent = '0 頭';
+                    deadEl.className = 'data-value inactive';
+                    scoreEl.textContent = '待分娩';
+                    scoreEl.className = 'data-value inactive';
+                } else {
+                    farrowEl.textContent = data.farrow;
+                    farrowEl.className = 'data-value status-finished';
+                    durEl.textContent = data.duration || '—';
+                    durEl.className = 'data-value';
+                    totalEl.textContent = `${total} 頭`;
+                    totalEl.className = 'data-value blue';
+                    liveEl.textContent = `${live} 頭`;
+                    liveEl.className = 'data-value';
+                    deadEl.textContent = `${dead} 頭`;
+                    deadEl.className = dead > 0 ? 'data-value red' : 'data-value';
+
+                    if (score !== null) {
+                        scoreEl.textContent = `${score} 分`;
+                        scoreEl.className = score >= 90 ? 'data-value green'
+                            : score >= 80 ? 'data-value orange' : 'data-value red';
+                    } else {
+                        scoreEl.textContent = '—';
+                        scoreEl.className = 'data-value inactive';
+                    }
+                }
+            } else {
+                badge.className = 'badge vacant';
+                badge.textContent = '空置';
+                penEl.className = 'data-value inactive';
+                penEl.textContent = `${data.no} (無母豬)`;
+                emptyEl.className = 'data-value';
+                emptyEl.textContent = data.empty || '48:00:00';
+                farrowEl.className = 'data-value inactive';
+                farrowEl.textContent = '無母豬';
+                durEl.className = 'data-value inactive';
+                durEl.textContent = '無';
+                totalEl.className = 'data-value inactive';
+                totalEl.textContent = '無';
+                liveEl.className = 'data-value inactive';
+                liveEl.textContent = '無';
+                deadEl.className = 'data-value inactive';
+                deadEl.textContent = '無';
+                scoreEl.className = 'data-value inactive';
+                scoreEl.textContent = '—';
+            }
+        }
+
+        function setHistoryFilter(mode) {
+            historyFilter = mode;
+            document.getElementById('btn-filter-cam').classList.toggle('active', mode === 'cam');
+            document.getElementById('btn-filter-all').classList.toggle('active', mode === 'all');
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const tbody = document.getElementById('history-tbody');
+            const cam = cameraData[currentIndex];
+            const rows = historyFilter === 'cam'
+                ? farrowingHistory.filter(r => r.camId === cam.id)
+                : farrowingHistory;
+            if (!rows.length) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:16px;">目前此鏡頭尚無分娩完成紀錄</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = rows.map(r => `
+                <tr>
+                    <td>${r.pen}</td>
+                    <td>${r.startTime}</td>
+                    <td>${r.placentaTime}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderScoreCard(cam) {
+            const farrowedPens = [cam.left, cam.right].filter(p => p.status === 'occupied' && p.farrow !== '尚未分娩' && (Number(p.total) || 0) > 0);
+            let totalSum = 0, deadSum = 0;
+            farrowedPens.forEach(p => {
+                totalSum += Number(p.total) || 0;
+                deadSum += Number(p.dead) || 0;
+            });
+
+            const scoreValEl = document.getElementById('panel-score-val');
+            const gradeEl = document.getElementById('panel-score-grade');
+            document.getElementById('score-scope').textContent = `${cam.label} (CH${cam.id})`;
+
+            if (!farrowedPens.length) {
+                scoreValEl.innerHTML = `— <small>/ 100</small>`;
+                scoreValEl.style.color = 'var(--text-muted)';
+                gradeEl.textContent = '無分娩數據';
+                gradeEl.style.color = 'var(--text-muted)';
+                gradeEl.style.background = 'rgba(148,163,184,0.12)';
+                gradeEl.style.borderColor = 'rgba(148,163,184,0.3)';
+                document.getElementById('metric-survival').textContent = '—';
+                document.getElementById('bar-survival').style.width = '0%';
+            } else {
+                const liveSum = totalSum - deadSum;
+                const survPct = (liveSum / totalSum) * 100;
+                const compScore = Math.round(survPct * 0.6 + AI_PERF_SCORE * 0.4);
+                const color = compScore >= 90 ? 'var(--success-green)' : compScore >= 80 ? 'var(--warning-orange)' : 'var(--alert-red)';
+                const grade = compScore >= 90 ? '優良' : compScore >= 80 ? '良好' : '需關注';
+
+                scoreValEl.innerHTML = `${compScore} <small>/ 100</small>`;
+                scoreValEl.style.color = color;
+                gradeEl.textContent = grade;
+                gradeEl.style.color = color;
+                gradeEl.style.borderColor = color;
+                gradeEl.style.background = 'rgba(15, 23, 42, 0.5)';
+
+                document.getElementById('metric-survival').textContent = `${survPct.toFixed(1)}% (${liveSum}/${totalSum})`;
+                document.getElementById('bar-survival').style.width = `${survPct.toFixed(1)}%`;
+            }
+
+            document.getElementById('metric-ai').textContent = `${AI_PERF_SCORE.toFixed(1)}%`;
+            document.getElementById('bar-ai').style.width = `${AI_PERF_SCORE.toFixed(1)}%`;
+        }
+
+        // 即時影像：透過 rtsp_server.py 將 RTSP 轉為 MJPEG
+        function playStream(id) {
+            currentCh = id;
+            clearTimeout(retryTimer);
+            videoStatus.textContent = '串流載入中...';
+            videoStatus.style.display = '';
+            videoEl.removeAttribute('src');
+            videoEl.src = `${getBasePrefix()}stream/ch${id}.mjpg?t=${Date.now()}`;
+        }
+
+        videoEl.onload = () => { videoStatus.style.display = 'none'; };
+        videoEl.onerror = () => {
+            if (!videoEl.getAttribute('src')) return;
+            videoStatus.textContent = '等待 RTSP 串流連線中...';
+            videoStatus.style.display = '';
+            const ch = currentCh;
+            retryTimer = setTimeout(() => { if (ch === currentCh) playStream(ch); }, 3000);
+        };
+
+        // 定期向後端 /api/status 同步即時 AI 判斷結果（若無後端則保留內建資料）
+        async function syncBackendStatus() {
+            try {
+                const res = await fetch(`${getBasePrefix()}api/status?t=${Date.now()}`, { cache: 'no-store' });
+                if (!res.ok) return;
+                const payload = await res.json();
+                if (Array.isArray(payload.cameras) && payload.cameras.length) {
+                    cameraData = payload.cameras;
+                }
+                if (Array.isArray(payload.history)) {
+                    farrowingHistory = payload.history;
+                }
+                renderSidebar();
+                const data = cameraData[currentIndex] || cameraData[0];
+                updatePanel('left', data.left);
+                updatePanel('right', data.right);
+                renderHistory();
+                renderScoreCard(data);
+                document.getElementById('conn-status-text').textContent = '即時數據已同步';
+            } catch (_) {
+                // 離線或單獨開 HTML 預覽時靜默忽略
+            }
+        }
+
+        // 初始化
+        renderSidebar();
+        selectCamera(0);
+        syncBackendStatus();
+        setInterval(syncBackendStatus, 5000);
+    </script>
+</body>
+</html>

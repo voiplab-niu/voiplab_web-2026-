@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧母豬分娩警示系統 - 專業戰情室</title>
+    <style>
+        /* 基礎與深色主題設定 */
+        :root {
+            --bg-dark: #0b1120;
+            --panel-bg: #1e293b;
+            --border-color: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --success-green: #10b981;
+            --alert-red: #ef4444;
+            --warning-orange: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* 頂部導航列 */
+        .topbar {
+            background-color: #020617;
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .topbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .topbar-brand h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .topbar-brand span {
+            color: var(--text-muted);
+            font-size: 13px;
+            border-left: 1px solid var(--border-color);
+            padding-left: 15px;
+        }
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--success-green);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 4px 12px;
+            border-radius: 4px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .pulse {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            animation: pulse-animation 2s infinite;
+        }
+
+        @keyframes pulse-animation {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        @keyframes blink-alert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* 主要佈局 */
+        .layout-main {
+            display: flex;
+            flex: 1;
+            padding: 20px;
+            gap: 20px;
+            height: calc(100vh - 60px);
+            box-sizing: border-box;
+        }
+
+        /* 左側邊欄：攝影機頻道清單 */
+        .sidebar {
+            width: 220px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .cam-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .cam-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            padding: 12px 15px;
+            border-radius: 6px;
+            text-align: left;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+        .cam-btn:hover {
+            background-color: rgba(255,255,255,0.05);
+        }
+        .cam-btn.active {
+            background-color: rgba(59, 130, 246, 0.15);
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+        .cam-btn .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+        }
+
+        /* 右側主監控區 */
+        .monitoring-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* 影像串流區塊 */
+        .video-wrapper {
+            background-color: #000;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 550px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .video-overlay-text {
+            color: #334155;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+        .video-ui-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            box-sizing: border-box;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%);
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            z-index: 10;
+        }
+        .video-title {
+            font-family: monospace;
+            font-size: 16px;
+            color: #fff;
+        }
+        .rec-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--alert-red);
+            font-size: 13px;
+            font-weight: bold;
+            font-family: monospace;
+        }
+        .rec-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--alert-red);
+            border-radius: 50%;
+            animation: blink-alert 1s infinite;
+        }
+
+        /* 數據面板區塊 */
+        .data-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .data-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0;
+            overflow: hidden;
+        }
+        .data-card-header {
+            padding: 12px 20px;
+            background-color: rgba(0,0,0,0.2);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .data-card-header h3 {
+            margin: 0;
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+        .field-id {
+            color: var(--text-main);
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .badge.occupied { background-color: rgba(16, 185, 129, 0.15); color: var(--success-green); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge.vacant { background-color: rgba(239, 68, 68, 0.15); color: var(--alert-red); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        /* 數據網格改為多列 */
+        .data-grid {
+            padding: 15px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        .data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .data-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .data-value {
+            font-family: monospace;
+            font-size: 16px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+        .data-value.inactive { color: var(--border-color); }
+        .data-value.red { color: var(--alert-red); }
+        
+        /* 狀態文字專用顏色 */
+        .status-not-started { color: var(--text-muted); }
+        .status-farrowing { color: var(--accent-blue); }
+        .status-finished { color: var(--success-green); }
+        .status-prolonged { color: var(--alert-red); animation: blink-alert 1.5s infinite; }
+
+        /* 影片播放器專用設定 */
+        .live-video-player {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* 確保影片完整顯示不裁切 */
+            border-radius: 8px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部資訊列 -->
+    <div class="topbar">
+        <div class="topbar-brand">
+            <h1>智慧母豬分娩警示系統</h1>
+            <span>AI MONITORING DASHBOARD</span>
+        </div>
+        <div class="system-status">
+            <div class="pulse"></div>
+            系統連線正常
+        </div>
+    </div>
+
+    <!-- 主要操作區 -->
+    <div class="layout-main">
+        
+        <!-- 左側：頻道選擇 -->
+        <div class="sidebar">
+            <div class="sidebar-header">設備清單 (8/8)</div>
+            <div class="cam-list" id="sidebar">
+                <!-- JavaScript 動態生成按鈕 -->
+            </div>
+        </div>
+
+        <!-- 右側：主監控畫面 -->
+        <div class="monitoring-area">
+            
+            <!-- 影像串流區 -->
+            <div class="video-wrapper">
+                <!-- 即時串流影像標籤 -->
+                <img id="live-video" class="live-video-player" src="streams/ch01.jpg" alt="串流載入中..." />
+
+                <!-- 疊在上面的半透明標題與錄影燈號 -->
+                <div class="video-ui-top">
+                    <div class="video-title" id="video-title">CAM_CH01_RTSP_STREAM</div>
+                    <div class="rec-indicator">
+                        <div class="rec-dot"></div> LIVE
+                    </div>
+                </div>
+            </div>
+
+            <!-- 數據面板區塊 -->
+            <div class="data-panels">
+                
+                <!-- 左欄位 -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3>左側欄位 <span class="field-id" id="left-no">[ F-01 ]</span></h3>
+                        <span class="badge occupied" id="left-badge">使用中</span>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <span class="data-label">母豬編號</span>
+                            <span class="data-value" id="left-sow">SOW-8472</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">分娩狀態</span>
+                            <span class="data-value" id="left-farrowing">-</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">空置時間</span>
+                            <span class="data-value inactive" id="left-empty">00:00:00</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">出生仔豬數量</span>
+                            <span class="data-value" id="left-live">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">死亡仔豬數量</span>
+                            <span class="data-value" id="left-dead">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右欄位 -->
+                <div class="data-card">
+                    <div class="data-card-header">
+                        <h3>右側欄位 <span class="field-id" id="right-no">[ F-02 ]</span></h3>
+                        <span class="badge vacant" id="right-badge">空置</span>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <span class="data-label">母豬編號</span>
+                            <span class="data-value inactive" id="right-sow">N/A</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">分娩狀態</span>
+                            <span class="data-value inactive" id="right-farrowing">N/A</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">空置時間</span>
+                            <span class="data-value" id="right-empty">86:14:00</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">出生仔豬數量</span>
+                            <span class="data-value inactive" id="right-live">0</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="data-label">死亡仔豬數量</span>
+                            <span class="data-value inactive" id="right-dead">0</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 8 台攝影機的綜合數據與對應的串流圖片路徑 (streams/ch01.jpg ~ streams/ch08.jpg)
+        const cameraData = [
+            { 
+                id: '01', streamImg: 'farrowing_dashboard/streams/ch01.jpg',
+                left:  { no: 'Cam01_L', status: 'vacant', sow: 'N/A', empty: '24:00:00', farrow: 'N/A', live: 'N/A', dead: 'N/A' }, 
+                right: { no: 'Cam01_R', status: 'vacant', sow: 'N/A', empty: '24:00:00', farrow: 'N/A', live: 'N/A', dead: 'N/A' } 
+            },
+            { 
+                id: '02', streamImg: 'farrowing_dashboard/streams/ch02.jpg',
+                left:  { no: 'Cam02_L', status: 'vacant', sow: 'N/A', empty: '18:30:00', farrow: 'N/A', live: 'N/A', dead: 'N/A' }, 
+                right: { no: 'Cam02_R', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 3, dead: 2 } 
+            },
+            { 
+                id: '03', streamImg: 'farrowing_dashboard/streams/ch03.jpg',
+                left:  { no: 'Cam03_L', status: 'vacant', sow: 'N/A', empty: '45:10:00', farrow: 'N/A', live: 'N/A', dead: 'N/A' }, 
+                right: { no: 'Cam03_R', status: 'vacant', sow: 'N/A', empty: '12:00:00', farrow: 'N/A', live: 'N/A', dead: 'N/A' } 
+            },
+            { 
+                id: '04', streamImg: 'farrowing_dashboard/streams/ch04.jpg',
+                left:  { no: 'Cam04_L', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '尚未分娩', live: 0, dead: 0 }, 
+                right: { no: 'Cam04_R', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 11, dead: 0 } 
+            },
+            { 
+                id: '05', streamImg: 'farrowing_dashboard/streams/ch05.jpg',
+                left:  { no: 'Cam05_L', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 9, dead: 0 }, 
+                right: { no: 'Cam05_R', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 12, dead: 0 } 
+            },
+            { 
+                id: '06', streamImg: 'farrowing_dashboard/streams/ch06.jpg',
+                left:  { no: 'Cam06_L', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '尚未分娩', live: 0, dead: 0 }, 
+                right: { no: 'Cam06_R', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 10, dead: 0 } 
+            },
+            { 
+                id: '07', streamImg: 'farrowing_dashboard/streams/ch07.jpg',
+                left:  { no: 'Cam07_L', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 8, dead: 1 }, 
+                right: { no: 'Cam07_R', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 9, dead: 0 } 
+            },
+            { 
+                id: '08', streamImg: 'farrowing_dashboard/streams/ch08.jpg',
+                left:  { no: 'Cam08_L', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 12, dead: 0 }, 
+                right: { no: 'Cam08_R', status: 'occupied', sow: 'N/A', empty: '00:00:00', farrow: '胎盤已排出', live: 12, dead: 0 } 
+            }
+        ];
+        const sidebar = document.getElementById('sidebar');
+        const liveVideoEl = document.getElementById('live-video');
+        let currentStreamPath = cameraData[0].streamImg; // 記錄目前選擇的頻道圖片路徑
+        let isLoadingFrame = false; // 防止網路較慢時請求重疊
+
+        // 渲染側邊欄按鈕 (CH_01 ~ CH_08)
+        cameraData.forEach((cam, index) => {
+            const btn = document.createElement('button');
+            btn.className = `cam-btn ${index === 0 ? 'active' : ''}`;
+            btn.innerHTML = `CH_${cam.id} <div class="status-dot"></div>`;
+            btn.onclick = () => selectCamera(index, btn);
+            sidebar.appendChild(btn);
+        });
+
+        // 載入並無閃爍更新單一幀畫面的函式
+        function refreshStreamFrame() {
+            if (isLoadingFrame) return;
+            isLoadingFrame = true;
+
+            const requestPath = currentStreamPath;
+            const preloadImg = new Image();
+
+            preloadImg.onload = () => {
+                // 確保非同步載入完成時，使用者沒有切換到別的頻道才替換畫面
+                if (requestPath === currentStreamPath) {
+                    liveVideoEl.src = preloadImg.src;
+                }
+                isLoadingFrame = false;
+            };
+
+            preloadImg.onerror = () => {
+                isLoadingFrame = false;
+            };
+
+            // 加上時間戳記防止瀏覽器快取舊圖
+            preloadImg.src = `${requestPath}?t=${Date.now()}`;
+        }
+
+        // 點擊切換頻道邏輯
+        function selectCamera(index, btnElement) {
+            document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const data = cameraData[index];
+            document.getElementById('video-title').innerText = `CAM_CH${data.id}_RTSP_STREAM`;
+
+            // 切換目前監控的圖片路徑 (ch01 ~ ch08) 並立即載入第一張畫面
+            currentStreamPath = data.streamImg;
+            isLoadingFrame = false;
+            liveVideoEl.src = `${currentStreamPath}?t=${Date.now()}`;
+
+            updatePanel('left', data.left);
+            updatePanel('right', data.right);
+        }
+
+        // 更新數據面板
+        function updatePanel(side, data) {
+            document.getElementById(`${side}-no`).innerText = `[ ${data.no} ]`;
+            const badge = document.getElementById(`${side}-badge`);
+            const sowEl = document.getElementById(`${side}-sow`);
+            const emptyEl = document.getElementById(`${side}-empty`);
+            const farrowEl = document.getElementById(`${side}-farrowing`);
+            const liveEl = document.getElementById(`${side}-live`);
+            const deadEl = document.getElementById(`${side}-dead`);
+
+            // 處理使用中/空置的基本樣式
+            if (data.status === 'occupied') {
+                badge.className = 'badge occupied';
+                badge.innerText = '使用中';
+                sowEl.className = 'data-value';
+                emptyEl.className = 'data-value inactive';
+                liveEl.className = 'data-value';
+                
+                // 死亡仔豬若大於 0 顯示紅色
+                deadEl.className = data.dead > 0 ? 'data-value red' : 'data-value';
+            } else {
+                badge.className = 'badge vacant';
+                badge.innerText = '空置';
+                sowEl.className = 'data-value inactive';
+                emptyEl.className = 'data-value';
+                liveEl.className = 'data-value inactive';
+                deadEl.className = 'data-value inactive';
+            }
+            
+            sowEl.innerText = data.sow;
+            emptyEl.innerText = data.empty;
+            liveEl.innerText = data.status === 'occupied' ? data.live : 'N/A';
+            deadEl.innerText = data.status === 'occupied' ? data.dead : 'N/A';
+
+            // 處理分娩狀態色彩邏輯
+            if (data.status === 'vacant') {
+                farrowEl.className = 'data-value inactive';
+                farrowEl.innerText = 'N/A';
+            } else {
+                farrowEl.innerText = data.farrow;
+                if (data.farrow === '尚未分娩') farrowEl.className = 'data-value status-not-started';
+                else if (data.farrow === '分娩中') farrowEl.className = 'data-value status-farrowing';
+                else if (data.farrow === '胎盤已排出') farrowEl.className = 'data-value status-finished';
+                else if (data.farrow === '分娩時間過長') farrowEl.className = 'data-value status-prolonged';
+            }
+        }
+
+        // 初始化載入第一台攝影機數據與啟動定時刷新 (每 100ms 約 10 FPS)
+        updatePanel('left', cameraData[0].left);
+        updatePanel('right', cameraData[0].right);
+        setInterval(refreshStreamFrame, 100);
+    </script>
+</body>
+</html>
