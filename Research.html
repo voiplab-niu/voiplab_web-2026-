@@ -31,6 +31,23 @@ Released   : 20131117
 <link href="default_ie6.css" rel="stylesheet" type="text/css" />
 <![endif]-->  
 <script src="Shared/date_time.js"></script>
+<style type="text/css">
+	.demo-table { table-layout: fixed; }
+	.demo-table ol, .demo-table ul { padding-left: 1.5em; overflow-wrap: anywhere; }
+	.demo-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1em; }
+	.demo-grid figure { flex: 1 1 max(170px, 30%); max-width: 320px; margin: 0; }
+	#page .demo-grid img { display: block; width: 100%; height: 175px; object-fit: contain; background: #F4F4F4; margin-bottom: 0.3em; }
+	.demo-two { flex-wrap: nowrap; }
+	.demo-two figure { flex: 0 1 auto; min-width: 0; max-width: 500px; }
+	#page .demo-two img { width: auto; max-width: 100%; height: auto; max-height: 244px; margin: 0 auto 0.3em; }
+	.demo-grid figcaption { font-size: 16px; line-height: 140%; }
+	@media (max-width: 1200px) {
+		.demo-two { flex-wrap: wrap; }
+	}
+	@media (max-width: 900px) {
+		.demo-table, .demo-table tbody, .demo-table tr, .demo-table td { display: block; width: auto; }
+	}
+</style>
 </head>
 <body>
 <div id="wrapper">
@@ -66,45 +83,375 @@ Released   : 20131117
 		</div>
 	</div>
 	<div id="page" class="container" >
-	<div style="width: 80%;margin:0 auto;font-size: 30px;color:rgb(0, 89, 255);font-weight:bold;padding: 0.1em 0em;">近期動態</div>
+	<div style="width: 80%;margin:0 auto;font-size: 30px;color:rgb(0, 89, 255);font-weight:bold;padding: 0.1em 0em;">近兩年動態</div>
 	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
 		<table width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
-			<tr id="tr1" style="font-weight:bold;font-size: 18px;">
-				<td width="25%" valign="middle" align="left">
-					<ol id="ol1" style="margin-block-end:0.3em;font-size: 20px;">
-						<li>植物管理套件</li>
-					</ol>
-					<ul style="line-height: 150%; text-align: justify; text-justify:inter-ideograph;margin-block-end:0em;margin-left:0.5em;">
-						<li>Arduino</li>
-						<li>LineNotify</li>
-						<li>Node-red</li>
-					</ul>
-				</td>
-				<td width="60%" valign="middle" align="center">
-					<table>
-					<tr>
-						<td style="padding: 0em 1em;"><img id="im1" src="images/plant.jpg" width="300" style="margin-bottom: 0em;"></td>
-						<td style="padding: 0em 1em;"><img id="im2" src="images/nodered.jpg" height="230" style="margin-bottom: 0em;"></td>
-					</tr>
-					<tr>
-						<td align="center"><div>植物管理套件</div></td>
-						<td align="center"><div>Node-red數據端</div></td>
-					</tr>
-					</table>
-				</td>
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">日期</td>
+				<td width="75%" valign="middle" align="left">內容</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/11/01-116/09/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：多層次多模態母豬發情系統之技術優化、場域擴展與產業鏈結（國家科學及技術委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/10/15-115/12/10</td>
+				<td width="75%" valign="middle" align="left">執行計畫：愛玉果膠優化製程設計之規畫建議書（財團法人工業技術研究院）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/10/15-115/12/10</td>
+				<td width="75%" valign="middle" align="left">執行計畫：產業調研報告（財團法人工業技術研究院）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/09/17-09/19</td>
+				<td width="75%" valign="middle" align="left">受邀參展「台灣創新技術博覽會」國際專區</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/09/08-09/10</td>
+				<td width="75%" valign="middle" align="left">受邀參展「臺灣智慧農漁週（Taiwan Smart Agriweek）」</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/08/01-117/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：基於智慧物聯網與邊緣運算之白蝦精準養殖系統研發(1/2)、(2/2)（國家科學及技術委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/08/01-115/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：整合AR眼鏡與AI代理人之即時通訊會議管理系統（佐臻股份有限公司）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/07/16-07/19</td>
+				<td width="75%" valign="middle" align="left">受邀參展「亞洲生技大展（BIO Asia-Taiwan）」</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/07/01-116/02/28</td>
+				<td width="75%" valign="middle" align="left">執行計畫：115年度大專學生研究計畫-基於3GPP NTN衛星通訊之節能型森林火災預警系統（國家科學及技術委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/06/15-115/12/18</td>
+				<td width="75%" valign="middle" align="left">執行計畫：「智慧養豬技術開發與示範場域建置(一)智慧母豬分娩警示系統」委託研究計畫案（台灣糖業股份有限公司研究所）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/05/05</td>
+				<td width="75%" valign="middle" align="left">陳懷恩老師協助宜蘭大學與思科、佐臻合作，舉辦電機資訊二館落成啟用暨攜手興學典禮</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/04/16</td>
+				<td width="75%" valign="middle" align="left">陳懷恩老師帶領「老天有眼」團隊研發「天眼巡護山林-基於衛星物聯網之深山即時防護網」，榮獲數發部「衛星數位應用創新大賽」評審特別獎，並獲媒體報導</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">115/04/15-115/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：田間病蟲害調查作業與數據彙整（財團法人工業技術研究院）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">114/11/01-115/10/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：多層次多模態母豬發情系統之研發與建置（國家科學及技術委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">114/08/01-115/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：AI與ISAC驅動之6G綠色物聯網技術研發（國家科學及技術委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">114/07/01-115/02/28</td>
+				<td width="75%" valign="middle" align="left">執行計畫：114年度大專學生研究計畫-智慧養殖漁業-墨瑞鱈（國家科學及技術委員會）</td>
 			</tr>
 		</table>
 	</div>
-	
+	<div style="width: 80%;margin:0 auto;font-size: 30px;color:rgb(0, 89, 255);font-weight:bold;padding: 0.1em 0em;">歷史動態</div>
+	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
+		<details>
+		<summary style="cursor:pointer;font-family: Microsoft JhengHei;font-size: 18px;font-weight:bold;padding: 0.5em 0em;">96-113 年歷史動態（共 56 項，點選可展開／收合）</summary>
+		<table width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">日期</td>
+				<td width="75%" valign="middle" align="left">內容</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">113 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">113/11/01-114/06/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：「智慧化水產養殖影像視覺暨水質環境分析監測技術」產學合作計畫（翠川生技有限公司）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">113/11/01-114/11/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：母豬發情預測和發情週期管理的智慧系統（國家科學及技術委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">113/08/01-114/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：基於聯邦學習之確定性6G行動網路-確定性6G行動網路之邊緣運算與超可靠低延遲研究(2/2)（國家科學及技術委員會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">112 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">112/08/01-113/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：基於聯邦學習之確定性6G行動網路-確定性6G行動網路之邊緣運算與超可靠低延遲研究(1/2)（國家科學及技術委員會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">110 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">110/07/01-111/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：智能化豬隻繁養殖場生產系統之建構-智能化豬隻繁養殖場生產系統之建構（科技部，計畫主持人：邱奕志）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">110/04/16-110/12/10</td>
+				<td width="75%" valign="middle" align="left">執行計畫：5G IIoT 時間敏感網路系統延遲與效能評估與控制機制優化（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">109 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">109/11/01-110/10/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：產學合作計畫-具安全機制之整合式推播系統研發（科技部、捷銳行動科技有限公司）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">109/08/01-109/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：蜜蜂觀測計畫（旺山休閒農場）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">109/07/01-110/06/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：智能化豬隻繁養殖場生產系統之建構－智能化豬隻繁養殖場生產系統之建構(3/3)（科技部，計畫主持人：邱奕志）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">109/06/25-109/08/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：5G工業物聯網與標頭壓縮之研究（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">109/06/01-110/08/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：「綠能無人機檢測實驗室」之建置與測試認證（科技部新竹科學園區管理局，計畫主持人：吳德豐）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">108 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">108/08/01-109/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：防救災用無人飛行載具及其智慧派遣系統之研製（科技部，計畫主持人：吳德豐）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">108/07/01-109/02/29</td>
+				<td width="75%" valign="middle" align="left">執行計畫：108年度大專學生研究計畫-低溫糧倉之智慧進出料偵測機制（科技部）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">108/07/01-109/06/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：智能化豬隻繁養殖場生產系統之建構(2/3)（科技部，計畫主持人：邱奕志）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">108/05/01-108/05/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：簡易型淹水感測器之測試與功能驗證（維思網絡科技有限公司）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">108/01/01-108/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：智慧農業家禽產業計畫－整合產銷的雞蛋包裝廠製造執行系統（行政院農業委員會、山水畜產開發股份有限公司，計畫主持人：張明毅）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">108/01/01-108/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：基於5G之智慧農業物聯網研發與應用（財團法人工業技術研究院）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">107/10/01-108/09/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：基於LoRa長距離低功耗通訊架構之智慧農業服務物聯網雲端平台之研製(3/3)（科技部）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">107 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">107/08/01-110/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：基於深度學習之後5G行動網路－子計畫三：基於深度學習之新世代核心網資源管理之研究於後5G行動網路（科技部）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">107/07/01-108/06/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：智能化豬隻繁養殖場生產系統之建構(1/3)（科技部，計畫主持人：邱奕志）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">107/02/01-107/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：小基站自組網路系統(SON Server)北向介面SAS-CBSD協定開發（財團法人工業技術研究院）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">107/01/12-108/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：107年度新北市公共管線資料管理系統維護與擴充建置案委託專業管理（新北市政府養護工程處，計畫主持人：崔國強）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">107/01/01-107/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：家禽繁養殖電子化多元監測雲端服務平台之建構（行政院農業委員會，計畫主持人：邱奕志）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">107/01/01-107/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：5G專網應用於智慧農業之研究（財團法人工業技術研究院）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">106 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">106/12/08-106/12/25</td>
+				<td width="75%" valign="middle" align="left">執行計畫：vEPC於CORD平台上運行之效能及安全性評估採購案（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">106/08/01-107/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：媒體閘道器虛擬化與IMS智慧路由機制（科技部）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">106/08/01-107/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：軟體定義網路為基礎之5G虛擬化封包核心網路中信令與資料分流機制（科技部）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">106/01/01-106/12/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：5G開放平台與物聯網整合服務研究（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">106/01/01-106/12/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：5G核心網路元件開發（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">105 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">105/08/01-107/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：軟體定義無線類細菌網路平台於第五代行動通訊研究－總計畫暨子計畫一：軟體定義無線類細菌網路平台之服務啟用於第五代行動通訊研究（科技部，計畫主持人：趙涵捷）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">105/08/01-106/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：虛擬化核心網路中物聯網功能之研發（科技部）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">105/04/01-105/12/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：5G開放平台服務可靠性研究（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">105/01/01-105/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：105年度「有機農產品雲端追溯服務」（行政院農業委員會農糧署，計畫主持人：黃璋如）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">104 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">104/10/01-104/12/15</td>
+				<td width="75%" valign="middle" align="left">執行計畫：宜蘭縣政府民宿懶人包影片執行計畫—「民宿審查法令Q&amp;A」懶人包影片（宜蘭縣政府）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">104/08/01-105/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：5G行動通訊的雲端計算實驗平台-子計畫二：5G行動通訊中雲端計算平台上核心網路之實現（科技部）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">104/08/01-105/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：軟體定義無線類細菌網路平台於第五代行動通訊研究-總計畫暨子計畫一：軟體定義無線類細菌網路平台之服務啟用於第五代行動通訊研究（科技部，計畫主持人：趙涵捷）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">104/06/01-105/05/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：補助人文及社會科學研究圖書計畫規劃主題：健康與運動休閒教育（科技部，計畫主持人：諸承明）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">104/04/01-105/03/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：下世代行動通訊核心網路與網際網路互連技術（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">104/01/01-104/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：有機農品雲端追溯服務（行政院農業委員會農糧署，計畫主持人：黃璋如）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">103 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">103/08/11-104/03/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：下世代行動通訊核心網路與網際網路互連技術（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">103/08/01-104/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：後第四代與第五代行動通訊之核心網路與IP多媒體子系統之研究（科技部）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">103/01/01-103/12/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：B5G LTE-Local Routing 技術研究（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">102 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">102/01/01-102/12/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：4G輕局端網路分流技術研討（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">101 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">101/08/01-103/09/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：SIP/IMS多媒體應用服務系統之可靠性與安全性之研究（行政院國家科學委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">101/05/01-102/04/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：未來網際網路IoT-IMS通訊平台研究計畫-總計畫及子計畫一：未來網際網路IoT-IMS通訊平台之雲端運算服務架構研究(2/2)（行政院國家科學委員會，計畫主持人：趙涵捷）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">100 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">100/08/01-101/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：LTE/LTE-A 識別碼保密與行動管理機制之研究（行政院國家科學委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">100/05/01-101/04/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：未來網際網路IoT-IMS通訊平台研究計畫-總計畫：未來網際網路IoT-IMS通訊平台研究計畫(1/2)（行政院國家科學委員會，計畫主持人：趙涵捷）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">100/01/01-100/12/20</td>
+				<td width="75%" valign="middle" align="left">執行計畫：4G Machine-to-Machine 核心網路技術研究（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">99 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">99/08/01-100/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：以LTE/LTE-A為基礎之次世代網路建置技術之研究-子計畫二:LTE/LTE-A識別碼保密與行動管理機制之研究(I)（行政院國家科學委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">99/08/01-100/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：跨層式感知與協力4G-IMS無線網路研究-總計畫：跨層式感知與協力4G-IMS無線網路研究(3/3)（行政院國家科學委員會，計畫主持人：趙涵捷）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">99/01/01-99/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：IEEE 802.16m Mobility技術研究（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">98 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">98/08/01-99/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：IMS-Enabled Femto-Cell 平台之驗證與測試技術（行政院國家科學委員會）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">98/01/01-98/12/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：IMT-Advanced 快速換手機制研究（財團法人資訊工業策進會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">97 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">97/08/01-98/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：Home-IMS 與Visited-IMS 間的驗證與測試（行政院國家科學委員會）</td>
+			</tr>
+			<tr style="font-weight:bold;background-color:#FFF3D6;">
+				<td colspan="2" align="left">96 年</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">96/12/01-97/11/30</td>
+				<td width="75%" valign="middle" align="left">執行計畫：SIP網路電話軟體研製（金葉科技股份有限公司）</td>
+			</tr>
+			<tr>
+				<td width="25%" valign="middle" align="left">96/11/01-97/07/31</td>
+				<td width="75%" valign="middle" align="left">執行計畫：IPv4/IPv6網路語音測試工具之研製（行政院國家科學委員會）</td>
+			</tr>
+		</table>
+		</details>
+	</div>
 	<div style="width: 80%;margin:0 auto;font-size: 30px;color:rgb(0, 89, 255);font-weight:bold;padding: 0.1em 0em;">研究展示</div>
 	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
-		<table width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
-			<tr id="tr1" style="font-weight:bold;font-size: 18px;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
 				<td width="25%" valign="middle" align="left">
-					<ol id="ol1" style="margin-block-end:0.3em;font-size: 20px;">
+					<ol style="margin-block-end:0.3em;font-size: 20px;">
 						<li>智能化豬場管理系統</li>
 					</ol>
-					<ul style="line-height: 150%; text-align: justify; text-justify:inter-ideograph;margin-block-end:0em;margin-left:0.5em;">
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
 						<li>LINE Bot</li>
 						<li>自製IP Cam</li>
 						<li>影像辨識豬隻</li>
@@ -115,17 +462,11 @@ Released   : 20131117
 						<li><a href="http://voiplab.niu.edu.tw/pig/overview.html" style="color: blue;">展示畫面連結</a></li>
 					</ul>
 				</td>
-				<td width="60%" valign="middle" align="center">
-					<table>
-					<tr>
-						<td style="padding: 0em 1em;"><img id="im1" src="images/pighotel.PNG" width="500" style="margin-bottom: 0em;"></td>
-						<td style="padding: 0em 1em;"><img id="im2" src="images/linebot.jpg" height="244" style="margin-bottom: 0em;"></td>
-					</tr>
-					<tr>
-						<td align="center"><div>網頁介面</div></td>
-						<td align="center"><div>Line用戶端</div></td>
-					</tr>
-					</table>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid demo-two">
+						<figure><a href="images/pighotel.PNG" target="_blank" title="點選看大圖"><img src="images/pighotel.PNG" alt="網頁介面" loading="lazy"></a><figcaption>網頁介面</figcaption></figure>
+						<figure><a href="images/linebot.jpg" target="_blank" title="點選看大圖"><img src="images/linebot.jpg" alt="Line用戶端" loading="lazy"></a><figcaption>Line用戶端</figcaption></figure>
+					</div>
 				</td>
 			</tr>
 			<!-- <tr>
@@ -139,13 +480,13 @@ Released   : 20131117
 	</div>
 
 	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
-		<table width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
-			<tr id="tr2" style="font-weight:bold;font-size: 18px;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
 				<td width="25%" valign="middle" align="left">
-					<ol id="ol2" style="margin-block-end:0.3em;font-size: 20px;" start="2">
+					<ol style="margin-block-end:0.3em;font-size: 20px;" start="2">
 						<li>仔豬受壓迫警示系統</li>
 					</ol>
-					<ul style="line-height: 150%; text-align: justify; text-justify:inter-ideograph;margin-block-end:0em;margin-left:0.5em;">
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
 						<li>自製IP Cam</li>
 						<li>戰情室介面</li>
 						<li>邊緣運算平台</li>
@@ -154,17 +495,11 @@ Released   : 20131117
 						<li>人工智慧及資通訊技術</li>
 					</ul>
 				</td>
-				<td width="60%" valign="middle" align="center">
-					<table>
-					<tr>
-						<td style="padding: 0em 1em;"><img id="im3" src="images/pigfive.png" width="300" style="margin-bottom: 0em;"></td>
-						<td style="padding: 0em 1em;"><img id="im4" src="images/pigfive2.png" height="244" style="margin-bottom: 0em;"></td>
-					</tr>
-					<tr>
-						<td align="center"><div>實體模型</div></td>
-						<td align="center"><div>網頁介面</div></td>
-					</tr>
-					</table>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid demo-two">
+						<figure><a href="images/pigfive.png" target="_blank" title="點選看大圖"><img src="images/pigfive.png" alt="實體模型" loading="lazy"></a><figcaption>實體模型</figcaption></figure>
+						<figure><a href="images/pigfive2.png" target="_blank" title="點選看大圖"><img src="images/pigfive2.png" alt="網頁介面" loading="lazy"></a><figcaption>網頁介面</figcaption></figure>
+					</div>
 				</td>
 			</tr>
 			<!-- <tr>
@@ -174,6 +509,167 @@ Released   : 20131117
 				<td width="15%" valign="middle" align="center">科技部(國科會)</td>
 				<td width="15%" valign="middle" align="center">執行中</td>
 			</tr> -->
+		</table>
+	</div>
+
+	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">
+					<ol style="margin-block-end:0.3em;font-size: 20px;" start="3">
+						<li>植物管理套件</li>
+					</ol>
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
+						<li>Arduino</li>
+						<li>LineNotify</li>
+						<li>Node-red</li>
+					</ul>
+				</td>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid demo-two">
+						<figure><a href="images/plant.jpg" target="_blank" title="點選看大圖"><img src="images/plant.jpg" alt="植物管理套件" loading="lazy"></a><figcaption>植物管理套件</figcaption></figure>
+						<figure><a href="images/nodered.jpg" target="_blank" title="點選看大圖"><img src="images/nodered.jpg" alt="Node-red數據端" loading="lazy"></a><figcaption>Node-red數據端</figcaption></figure>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">
+					<ol style="margin-block-end:0.3em;font-size: 20px;" start="4">
+						<li>智慧豬場管理系統</li>
+					</ol>
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
+						<li>仔豬死亡預防</li>
+						<li>母豬最佳受精時間監控</li>
+						<li>豬隻行為監控</li>
+						<li>人員防疫監控</li>
+						<li>環境戰情室</li>
+					</ul>
+				</td>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid">
+						<figure><a href="images/research/pig-piglet.jpg" target="_blank" title="點選看大圖"><img src="images/research/pig-piglet.jpg" alt="仔豬死亡預防系統" loading="lazy"></a><figcaption>仔豬死亡預防系統</figcaption></figure>
+						<figure><a href="images/research/pig-estrus.jpg" target="_blank" title="點選看大圖"><img src="images/research/pig-estrus.jpg" alt="母豬最佳受精時間監控系統" loading="lazy"></a><figcaption>母豬最佳受精時間監控系統</figcaption></figure>
+						<figure><a href="images/research/pig-behavior.jpg" target="_blank" title="點選看大圖"><img src="images/research/pig-behavior.jpg" alt="豬隻行為監控系統" loading="lazy"></a><figcaption>豬隻行為監控系統</figcaption></figure>
+						<figure><a href="images/research/pig-biosecurity.jpg" target="_blank" title="點選看大圖"><img src="images/research/pig-biosecurity.jpg" alt="人員防疫監控系統" loading="lazy"></a><figcaption>人員防疫監控系統</figcaption></figure>
+						<figure><a href="images/research/pig-dashboard.jpg" target="_blank" title="點選看大圖"><img src="images/research/pig-dashboard.jpg" alt="戰情室系統" loading="lazy"></a><figcaption>戰情室系統</figcaption></figure>
+						<figure><a href="images/research/pig-architecture.jpg" target="_blank" title="點選看大圖"><img src="images/research/pig-architecture.jpg" alt="系統架構" loading="lazy"></a><figcaption>系統架構</figcaption></figure>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">
+					<ol style="margin-block-end:0.3em;font-size: 20px;" start="5">
+						<li>智慧漁業管理系統</li>
+					</ol>
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
+						<li>水質檢測與預測</li>
+						<li>魚隻異常行為偵測</li>
+						<li>殘存飼料偵測</li>
+						<li>香魚公母分類</li>
+						<li>活魚秤重</li>
+					</ul>
+				</td>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid">
+						<figure><a href="images/research/fish-water.jpg" target="_blank" title="點選看大圖"><img src="images/research/fish-water.jpg" alt="水質檢測系統介面" loading="lazy"></a><figcaption>水質檢測系統介面</figcaption></figure>
+						<figure><a href="images/research/fish-forecast.jpg" target="_blank" title="點選看大圖"><img src="images/research/fish-forecast.jpg" alt="水質預測系統介面" loading="lazy"></a><figcaption>水質預測系統介面</figcaption></figure>
+						<figure><a href="images/research/fish-behavior.jpg" target="_blank" title="點選看大圖"><img src="images/research/fish-behavior.jpg" alt="墨瑞鱈行為檢測系統" loading="lazy"></a><figcaption>墨瑞鱈行為檢測系統</figcaption></figure>
+						<figure><a href="images/research/fish-feed.jpg" target="_blank" title="點選看大圖"><img src="images/research/fish-feed.jpg" alt="殘存飼料檢測系統" loading="lazy"></a><figcaption>殘存飼料檢測系統</figcaption></figure>
+						<figure><a href="images/research/fish-ayu.jpg" target="_blank" title="點選看大圖"><img src="images/research/fish-ayu.jpg" alt="香魚公母分類" loading="lazy"></a><figcaption>香魚公母分類</figcaption></figure>
+						<figure><a href="images/research/fish-weighing.jpg" target="_blank" title="點選看大圖"><img src="images/research/fish-weighing.jpg" alt="活魚秤重" loading="lazy"></a><figcaption>活魚秤重</figcaption></figure>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">
+					<ol style="margin-block-end:0.3em;font-size: 20px;" start="6">
+						<li>BeeTalk 智慧蜂箱</li>
+					</ol>
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
+						<li>失王偵測</li>
+						<li>虎頭蜂偵測</li>
+						<li>重量偵測</li>
+						<li>蜜蜂進出計數</li>
+						<li>自動餵食</li>
+					</ul>
+				</td>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid">
+						<figure><a href="images/research/bee-hive.jpg" target="_blank" title="點選看大圖"><img src="images/research/bee-hive.jpg" alt="自製智慧蜂箱" loading="lazy"></a><figcaption>自製智慧蜂箱</figcaption></figure>
+						<figure><a href="images/research/bee-dashboard.jpg" target="_blank" title="點選看大圖"><img src="images/research/bee-dashboard.jpg" alt="智慧蜂箱戰情室介面" loading="lazy"></a><figcaption>智慧蜂箱戰情室介面</figcaption></figure>
+						<figure><a href="images/research/bee-hornet.jpg" target="_blank" title="點選看大圖"><img src="images/research/bee-hornet.jpg" alt="虎頭蜂偵測子系統應用" loading="lazy"></a><figcaption>虎頭蜂偵測子系統應用</figcaption></figure>
+						<figure><a href="images/research/bee-queenless.jpg" target="_blank" title="點選看大圖"><img src="images/research/bee-queenless.jpg" alt="失王偵測子系統設置" loading="lazy"></a><figcaption>失王偵測子系統設置</figcaption></figure>
+						<figure><a href="images/research/bee-weight.jpg" target="_blank" title="點選看大圖"><img src="images/research/bee-weight.jpg" alt="重量偵測子系統設置" loading="lazy"></a><figcaption>重量偵測子系統設置</figcaption></figure>
+						<figure><a href="images/research/bee-counting.jpg" target="_blank" title="點選看大圖"><img src="images/research/bee-counting.jpg" alt="蜜蜂進出計數實際放置情形" loading="lazy"></a><figcaption>蜜蜂進出計數實際放置情形</figcaption></figure>
+						<figure><a href="images/research/bee-award-2022.jpg" target="_blank" title="點選看大圖"><img src="images/research/bee-award-2022.jpg" alt="2022通訊大賽季軍" loading="lazy"></a><figcaption>2022通訊大賽季軍</figcaption></figure>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">
+					<ol style="margin-block-end:0.3em;font-size: 20px;" start="7">
+						<li>AR眼鏡智慧辨識之應用</li>
+					</ol>
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
+						<li>AR眼鏡即時顯示環境數據</li>
+						<li>手勢辨識免持操作</li>
+						<li>燈光與灑水控制</li>
+					</ul>
+				</td>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid">
+						<figure><a href="images/research/ar-home.jpg" target="_blank" title="點選看大圖"><img src="images/research/ar-home.jpg" alt="預設主頁面" loading="lazy"></a><figcaption>預設主頁面</figcaption></figure>
+						<figure><a href="images/research/ar-swipe.jpg" target="_blank" title="點選看大圖"><img src="images/research/ar-swipe.jpg" alt="左右揮動手掌即可頁面切換" loading="lazy"></a><figcaption>左右揮動手掌即可頁面切換</figcaption></figure>
+						<figure><a href="images/research/ar-fist.jpg" target="_blank" title="點選看大圖"><img src="images/research/ar-fist.jpg" alt="握拳即可截圖" loading="lazy"></a><figcaption>握拳即可截圖</figcaption></figure>
+						<figure><a href="images/research/ar-control.jpg" target="_blank" title="點選看大圖"><img src="images/research/ar-control.jpg" alt="手勢控制頁面" loading="lazy"></a><figcaption>手勢控制頁面</figcaption></figure>
+						<figure><a href="images/research/ar-data.jpg" target="_blank" title="點選看大圖"><img src="images/research/ar-data.jpg" alt="即時數據頁面" loading="lazy"></a><figcaption>即時數據頁面</figcaption></figure>
+						<figure><a href="images/research/ar-architecture.jpg" target="_blank" title="點選看大圖"><img src="images/research/ar-architecture.jpg" alt="系統架構" loading="lazy"></a><figcaption>系統架構</figcaption></figure>
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<div style="width: 90%;margin:0 auto;padding: 1em 1em;">
+		<table class="demo-table" width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10">
+			<tr style="font-weight:bold;font-size: 18px;">
+				<td width="25%" valign="middle" align="left">
+					<ol style="margin-block-end:0.3em;font-size: 20px;" start="8">
+						<li>ShrimpTalk 白蝦智慧監測系統</li>
+					</ol>
+					<ul style="line-height: 150%;margin-block-end:0em;margin-left:0.5em;">
+						<li>自動升降蝦盤</li>
+						<li>蝦盤平移與旋轉校正</li>
+						<li>體長測量與重量推估</li>
+						<li>活動力分析</li>
+					</ul>
+				</td>
+				<td width="75%" valign="middle" align="center">
+					<div class="demo-grid">
+						<figure><a href="images/research/shrimp-length.jpg" target="_blank" title="點選看大圖"><img src="images/research/shrimp-length.jpg" alt="白蝦體長測量" loading="lazy"></a><figcaption>白蝦體長測量</figcaption></figure>
+						<figure><a href="images/research/shrimp-tray.jpg" target="_blank" title="點選看大圖"><img src="images/research/shrimp-tray.jpg" alt="蝦盤平移與旋轉校正" loading="lazy"></a><figcaption>蝦盤平移與旋轉校正</figcaption></figure>
+					</div>
+				</td>
+			</tr>
 		</table>
 	</div>
 	</div>
@@ -313,7 +809,7 @@ Released   : 20131117
 		</div>
 	</div>
 	<div id="page" class="container">
-	<div style="width: 80%;margin:0 auto;font-size: 24px;color:rgb(0, 0, 0);font-weight:bold;">(二)、科技部</div>
+	<div style="width: 80%;margin:0 auto;font-size: 24px;color:rgb(0, 0, 0);font-weight:bold;">(二)、國科會(原科技部)</div>
 	<div style="width: 80%;margin:0 auto;padding: 1em 1em;">
 		<table width="100%" style="font-family: Microsoft JhengHei;font-size: 16px;border:8px #FFD382 groove;" border="1" cellpadding="10" border='0'>
 			<tr style="font-weight:bold;font-size: 18px;">
@@ -322,6 +818,62 @@ Released   : 20131117
 				<td width="15%" valign="middle" align="left">起訖年月</td>
 				<td width="15%" valign="middle" align="left">補助或委託機構</td>
 				<td width="15%" valign="middle" align="left">執行情形</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">多層次多模態母豬發情系統之技術優化、場域擴展與產業鏈結</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/11/01-116/09/30</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">執行中</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">基於智慧物聯網與邊緣運算之白蝦精準養殖系統研發</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/08/01-117/07/31</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">執行中</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">115年度大專學生研究計畫-基於3GPP NTN衛星通訊之節能型森林火災預警系統</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/07/01-116/02/28</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">執行中</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">多層次多模態母豬發情系統之研發與建置</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">114/11/01-115/10/31</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">AI與ISAC驅動之6G綠色物聯網技術研發</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">114/08/01-115/07/31</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">114年度大專學生研究計畫-智慧養殖漁業-墨瑞鱈</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">114/07/01-115/02/28</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">母豬發情預測和發情週期管理的智慧系統</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">113/11/01-114/11/30</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">基於聯邦學習之確定性6G行動網路-確定性6G行動網路之邊緣運算與超可靠低延遲研究</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">112/08/01-114/07/31</td>
+				<td width="15%" valign="middle" align="center">國家科學及技術委員會</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
 			</tr>
 			<tr>
 				<td width="30%" valign="middle" align="left">基於LoRA長距離低功耗通訊架構之智慧農業服務物聯網雲端平台之研製(2/3)</td>
@@ -347,7 +899,7 @@ Released   : 20131117
 			<tr>
 				<td width="30%" valign="middle" align="left">基於深度學習之後5G行動網路－子計畫三：基於深度學習之新世代核心 網資源管理之研究於後5G行動網路</td>
 				<td width="15%" valign="middle" align="center">計畫主持人</td>
-				<td width="15%" valign="middle" align="center">106/10/01-107/09/30</td>
+				<td width="15%" valign="middle" align="center">107/08/01-110/07/31</td>
 				<td width="15%" valign="middle" align="center">科技部</td>
 				<td width="15%" valign="middle" align="center">已完成</td>
 			</tr>
@@ -361,7 +913,7 @@ Released   : 20131117
 			<tr>
 				<td width="30%" valign="middle" align="left">媒體閘道器虛擬化與IMS智慧路由機制</td>
 				<td width="15%" valign="middle" align="center">計畫主持人</td>
-				<td width="15%" valign="middle" align="center">106/08/01-107/08/31</td>
+				<td width="15%" valign="middle" align="center">106/08/01-107/07/31</td>
 				<td width="15%" valign="middle" align="center">科技部</td>
 				<td width="15%" valign="middle" align="center">已完成</td>
 			</tr>
@@ -379,6 +931,48 @@ Released   : 20131117
 					<td width="15%" valign="middle" align="left">補助或委託機構</td>
 					<td width="15%" valign="middle" align="left">執行情形</td>
 				</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">愛玉果膠優化製程設計之規畫建議書</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/10/15-115/12/10</td>
+				<td width="15%" valign="middle" align="center">財團法人工業技術研究院</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">產業調研報告</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/10/15-115/12/10</td>
+				<td width="15%" valign="middle" align="center">財團法人工業技術研究院</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">整合AR眼鏡與AI代理人之即時通訊會議管理系統</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/08/01-115/12/31</td>
+				<td width="15%" valign="middle" align="center">佐臻股份有限公司</td>
+				<td width="15%" valign="middle" align="center">執行中</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">「智慧養豬技術開發與示範場域建置(一)智慧母豬分娩警示系統」委託研究計畫案</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/06/15-115/12/18</td>
+				<td width="15%" valign="middle" align="center">台灣糖業股份有限公司研究所</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">田間病蟲害調查作業與數據彙整</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">115/04/15-115/07/31</td>
+				<td width="15%" valign="middle" align="center">財團法人工業技術研究院</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
+			<tr>
+				<td width="30%" valign="middle" align="left">「智慧化水產養殖影像視覺暨水質環境分析監測技術」產學合作計畫</td>
+				<td width="15%" valign="middle" align="center">計畫主持人</td>
+				<td width="15%" valign="middle" align="center">113/11/01-114/06/30</td>
+				<td width="15%" valign="middle" align="center">翠川生技有限公司</td>
+				<td width="15%" valign="middle" align="center">已完成</td>
+			</tr>
 				<tr>
 					<td width="30%" valign="middle" align="left">各界捐款-指定陳懷恩，舉辦5G Brainstorming Workshop及兩岸5G合作工作會議及推動學術研究發展及國際交流事宜</td>
 					<td width="15%" valign="middle" align="center">計畫主持人</td>
@@ -512,24 +1106,6 @@ Released   : 20131117
    
 	var useragent = navigator.userAgent;
 	useragent = useragent.toLowerCase();
-	var tr1 = document.getElementById("tr1");
-	var ol1 = document.getElementById("ol1");
-	var im1 = document.getElementById("im1");
-	var im2 = document.getElementById("im2");
-	var tr2 = document.getElementById("tr2");
-	var ol2 = document.getElementById("ol2");
-	var im3 = document.getElementById("im3");
-	var im4 = document.getElementById("im4");
-	if( useragent.indexOf('iphone') != -1 ){
-		tr1.style.fontSize="10px";
-		ol1.style.fontSize="12px";
-		im1.width="200";
-		im2.height="100";
-		tr2.style.fontSize="10px";
-		ol2.style.fontSize="12px";
-		im3.width="200";
-		im4.height="100";
-	} //iphone
 	// if( useragent.indexOf('iphone') != -1 ) location.replace("http://localhost:8899/Researchphone.html");
 </script>
 <script type ="text/javascript" charset ="utf-8">
