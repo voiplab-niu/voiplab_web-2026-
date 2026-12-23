@@ -24,6 +24,16 @@
             link: "https://www.mirrormedia.mg/story/20251202mkt001",
             title: "2025 中華電信智慧創新應用大賽暨5G加速器徵選 亞軍",
             description: "本實驗室學生(由左至右)陳品嶧、王浩庭、余成恩、周俊丞、陳富翔、李振豐中華電信智慧創新應用大賽暨5G加速器徵選 亞軍"
+        },
+        {
+            image: "images/2026InnoServe資訊應用組第三名.jpg",
+            title: "2026 InnoServe 第31屆大專校院資訊應用服務創新競賽 資訊應用組第三名",
+            description: "本實驗室學生榮獲第31屆大專校院資訊應用服務創新競賽 資訊應用組(IP7)第三名"
+        },
+        {
+            image: "images/2026行動通訊實務競賽第一名.jpg",
+            title: "2026 行動通訊實務競賽 智慧節能與物聯網應用組第一名",
+            description: "本實驗室學生榮獲2026行動通訊實務競賽 智慧節能與物聯網應用組第一名"
         }
         /*
         {
@@ -50,7 +60,7 @@
             ".flexslider.home-slider .flex-direction-nav a:before{font-size:40px!important;}" +
             ".flexslider.home-slider .flex-direction-nav .flex-prev{left:0!important;justify-content:flex-start;}.flexslider.home-slider .flex-direction-nav .flex-next{right:0!important;justify-content:flex-end;}" +
             ".flexslider.home-slider .flex-direction-nav a:hover{opacity:1!important;background:rgba(255,255,255,.8);}" +
-            ".home-slider-caption{width:80%;margin:20px auto 40px;text-align:center;color:#333;}.home-slider-caption h2{margin:0;font-size:1.35em;}.home-slider-caption p{margin:.4em 0 0;color:#666;}" +
+            ".home-slider-caption{width:80%;margin:20px auto 40px;text-align:center;color:#333;}.home-slider-caption h2{margin:0;font-size:1.35em;text-transform:none;}.home-slider-caption p{margin:.4em 0 0;color:#666;}" +
             ".home-slider-caption + .flex-control-nav{width:80%;position:static;margin:-25px auto 40px;text-align:center;}";
         document.head.appendChild(style);
     }
